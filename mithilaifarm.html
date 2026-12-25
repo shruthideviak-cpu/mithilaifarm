@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mithilai farm</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    
+    .site-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    padding: 20px 10%;             
+    background-color: #f5f1e8;      
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    }
+
+    
+    .logo img {
+    border-radius: 50%;
+    object-fit: cover;
+    }
+
+   
+    .navigation ul {
+    list-style: none;              
+    display: flex;                  
+    gap: 20px;                      
+    }
+
+    .navigation a {
+    text-decoration: none;          /* Removes underlines */
+    color: #6b5b4d;
+    font-size: 16px;
+    transition: color 0.3s;
+    }
+
+    .navigation a:hover {
+    color: #a89968;                 /* Earthy tan on hover */
+    }
+
+    /* Call to Action Button */
+    .btn {
+    text-decoration: none;
+    background-color: #8b7355;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    }
+    .hero{
+        position:relative;
+        background-image:url('courtyard.jpeg');
+        background-size:cover;
+        background-position:center;
+    }
+    .hero::before{
+        content:''
+    }
+        
+        .overlay-text {
+            position: absolute;
+            
+            /* Center positioning coordinates */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            
+            /* Styling to make the text readable */
+            color: white;
+            font-family: sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            white-space: nowrap; 
+        }
+    
+</style>
+</head>
+<body>
+<header class="site-header">
+  <!-- Website Logo -->
+  <div class="logo">
+    <img src="logo.jpeg" alt="Mithilai Farm Logo" width="80" height="80">
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="navigation">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cta-button">
+    <a href="#" class="btn">sign in</a>
+  </div>
+</header>
+ <div class="hero">
+        <img src="courtyard.jpeg" alt="Sample Image">
+    </div>
+    
+</body>
+</html>

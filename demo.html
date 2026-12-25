@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mithilai Farm — Stay. Relax. Reconnect.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --forest-deep:   #16281a;
+    --forest:        #24402b;
+    --forest-mid:    #3c5c40;
+    --sage:          #a9c19a;
+    --cream:         #f6f1e4;
+    --cream-dim:     #e9e2cf;
+    --gold:          #c9a24a;
+    --radius-pill:   999px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--cream);
+    color: var(--forest-deep);
+    font-family: 'Work Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', serif; margin: 0; }
+
+  a { text-decoration: none; }
+
+  /* ---------- Header ---------- */
+
+  .site-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(36,64,43,0.08);
+  }
+
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-mark{
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-mark svg{ width: 24px; height: 24px; }
+
+  .brand-name{
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--forest-deep);
+    line-height: 1.1;
+  }
+
+  .brand-tag{
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--forest-mid);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .menu-icon{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .menu-icon span{
+    width: 26px;
+    height: 2px;
+    background: var(--forest-deep);
+    display: block;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero{
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(60,92,64,0.35), transparent 55%),
+      linear-gradient(180deg, #223c28 0%, #16281a 60%, #101f13 100%);
+  }
+
+  /* Decorative courtyard-pillar silhouette, stands in for a photo */
+  .hero-art{
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(90deg,
+        transparent 0px, transparent 130px,
+        rgba(0,0,0,0.28) 130px, rgba(0,0,0,0.28) 148px),
+      linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.5));
+    mix-blend-mode: multiply;
+  }
+
+  .hero-art::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(246,241,228,0.06) 1.5px, transparent 1.6px);
+    background-size: 26px 26px;
+    opacity: 0.35;
+  }
+
+  .hero-overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(16,31,19,0.35) 0%,
+      rgba(16,31,19,0.55) 45%,
+      rgba(16,31,19,0.88) 100%);
+  }
+
+  .hero-content{
+    position: relative;
+    z-index: 2;
+    padding: 0 28px 64px;
+    max-width: 760px;
+    color: var(--cream);
+  }
+
+  .eyebrow-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    background: rgba(169,193,154,0.16);
+    border: 1px solid rgba(169,193,154,0.4);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 26px;
+  }
+
+  .hero-content h1{
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+  }
+
+  .hero-content p{
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--cream-dim);
+    max-width: 60ch;
+    margin-bottom: 34px;
+  }
+
+  .hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 26px;
+    border-radius: var(--radius-pill);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active{ transform: scale(0.97); }
+
+  .btn-primary{
+    background: var(--forest-mid);
+    color: var(--cream);
+    border: 1px solid var(--forest-mid);
+  }
+  .btn-primary:hover{ background: #48693f; }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(246,241,228,0.5);
+  }
+  .btn-ghost:hover{ border-color: var(--cream); background: rgba(246,241,228,0.06); }
+
+  /* ---------- Our Story ---------- */
+
+  .story{
+    padding: 96px 28px 100px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .story-eyebrow{
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--forest-mid);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .story-eyebrow::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(36,64,43,0.2);
+  }
+
+  .story h2{
+    font-size: clamp(2rem, 6vw, 2.7rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--forest-deep);
+    margin-bottom: 24px;
+  }
+
+  .story p{
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: #46564a;
+    margin-bottom: 18px;
+  }
+
+  .story-signature{
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(36,64,43,0.15);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .signature-item{
+    flex: 1 1 140px;
+  }
+
+  .signature-item .num{
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .signature-item .label{
+    font-size: 0.85rem;
+    color: var(--forest-mid);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 600px){
+    .hero{ min-height: 88vh; }
+    .story{ padding: 72px 22px 80px; }
+  }
+
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L4 9v11h5v-6h6v6h5V9l-8-6z" fill="#f6f1e4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Mithilai Farm</div>
+        <div class="brand-tag">Stay &middot; Relax &middot; Reconnect</div>
+      </div>
+    </div>
+    <div class="menu-icon" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-art"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow-pill">🌿 Countryside Resort &middot; Coimbatore</span>
+      <h1>A countryside feel,<br>inside the city.</h1>
+      <p>Wake up to birdsong, walk through coconut groves and unwind around a traditional inner courtyard — Mithilai Farm is your slow living escape, just minutes from everywhere you want to be.</p>
+      <div class="hero-actions">
+        <a href="#availability" class="btn btn-primary">Check availability</a>
+        <a href="#rooms" class="btn btn-ghost">Explore rooms</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-eyebrow">Our Story</div>
+    <h2>Stay. Relax. Reconnect.</h2>
+    <p>Mithilai Farm began as a family courtyard home, built the way farmhouses in this region always were — thick walls, open verandas, a well at the centre. Over the years the land around it grew into coconut groves and paddy, and the house stayed exactly as slow as the fields.</p>
+    <p>Today we open that same courtyard to travellers who want a quiet weekend without leaving Coimbatore behind. No manicured resort gloss — just birdsong, shade, and a kitchen that still cooks the way it always has.</p>
+
+    <div class="story-signature">
+      <div class="signature-item">
+        <span class="num">04</span>
+        <span class="label">Courtyard rooms, each opening onto the inner veranda</span>
+      </div>
+      <div class="signature-item">
+        <span class="num">2</span>
+        <span class="label">Acres of coconut grove to walk through</span>
+      </div>
+      <div class="signature-item">
+        <span class="num">1</span>
+        <span class="label">Well-fed, unhurried breakfast table</span>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
